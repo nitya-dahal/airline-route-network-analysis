@@ -11,7 +11,7 @@ A PostgreSQL + Python project that models global airline routes and analyses the
 4. Which airlines dominate Kuala Lumpur (KUL)?
 
 ## Data
-Public [OpenFlights](https://openflights.org/data.html) files: airlines (6,162 rows), airports (7,698 rows) and routes (67,663 rows). Please credit OpenFlights and check their licence terms if you reuse the data. The route data is a historical snapshot rather than current schedules, so findings describe that network, not today's.
+Public [OpenFlights](https://openflights.org/data) files: airlines (6,162 rows), airports (7,698 rows) and routes (67,663 rows). Data © OpenFlights, used under the Open Database License (ODbL).
 
 **Important:** a "route" here is one record of an airline flying between two airports. It is not a count of flights or passengers.
 
@@ -48,35 +48,17 @@ The Middle East and Central Asia are deliberately excluded from the Asia-Pacific
 
 **Performance.** A KUL route lookup took 9.7 ms with sequential scans. Indexing `routes(src_airport_id)` cut it to 3.8 ms, and adding an index on `airports(iata)` brought it to 1.1 ms (about 9x faster overall, verified with `EXPLAIN ANALYZE`). The table is small (66k rows), so the absolute gains are small, but the query plans changed from Seq Scan to Index Scan as expected.
 
-## Limitations
-- Route records are not flights or passengers.
-- The data is an older snapshot.
-- Betweenness is calculated on an unweighted graph where both ends of a route are inside my Asia-Pacific scope. Links to the Middle East, Europe and the Americas are excluded, and sparse island regions like Oceania score high partly because of how few gateway airports connect them.
-- The `codeshare` flag is unreliable, as described above.
-
 ## How to run it
-1. Install PostgreSQL and create a database: `CREATE DATABASE airline_routes;`
-2. From the project folder in `psql`, run the SQL files in order:
-   ```
-   \i sql/01_schema.sql
-   \i sql/02_load.sql
-   \i sql/03_clean.sql
-   \i sql/04_regions.sql
-   \i sql/05_views.sql
-   \i sql/06_indexes.sql
-   ```
-   On Windows, run `\encoding UTF8` in `psql` before loading so accented airport names are read correctly.
+1. Create a PostgreSQL database called `airline_routes`.
+2. From the project folder in `psql`, run `sql/01_schema.sql` to `sql/06_indexes.sql` in order, using `\i sql/01_schema.sql` and so on. On Windows, run `\encoding UTF8` first.
+3. Run `pip install -r requirements.txt`, then run the scripts from inside `python/`. Each one asks for your database password.
 
-   `sql/07_analysis.sql` contains all the analysis queries.
-3. Install the Python packages: `pip install -r requirements.txt`
-4. Run the scripts from inside the `python/` folder, because they save their output files into the folder they run from: `01_top_hubs.py` (chart), `02_network.py` (centrality CSV) and `03_route_map.py` (interactive map). Each asks for your PostgreSQL password.
+## Project Structure
 
-## Project structure
-```
-airline-route-analysis/
-├── data/      raw OpenFlights CSV files
-├── sql/       schema, load, clean, regions, views, indexes, analysis
-├── python/    charts, network analysis, route map and their outputs
-├── README.md
-└── requirements.txt
-```
+| Where | What's inside |
+|---|---|
+| `data/` | The three raw OpenFlights CSV files |
+| `sql/` | Numbered files that build the database: `01` tables, `02` load data, `03` clean routes, `04` region lookup, `05` view, `06` indexes. `07_analysis.sql` has all the queries |
+| `python/` | Three scripts (hub chart, network analysis, KUL map) and what they produce |
+| `requirements.txt` | Python packages needed to run the scripts |
+
