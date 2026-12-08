@@ -33,9 +33,15 @@ The Middle East and Central Asia are deliberately excluded from the Asia-Pacific
 
 **Hubs.** Beijing (PEK) leads with about 200 distinct destinations, followed by Shanghai Pudong, Guangzhou, Hong Kong, Incheon and Singapore. KUL is 7th to 8th, depending on how destinations are counted, and has the most routes of any Malaysian airport in this data.
 
-![Top hubs](python/top_hubs.png)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5bbcb840-723c-4452-916f-9f671eac8a9d" alt="Top 15 Asia-Pacific hubs by distinct destinations" width="600">
+</p>
 
-![KUL route map](python/kul_routes.png)
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8803b37b-3f3a-4c1c-9f3a-be1eadb7ab78" alt="Routes from Kuala Lumpur (KUL)" width="700">
+</p>
+
+<p align="center"><em>All destinations served from KUL in the dataset</em></p>
 
 **Domestic vs international.** 64.2% of routes are domestic, 17.1% stay within the same sub-region, 10.7% go to another Asia-Pacific region and 7.9% leave the region.
 
