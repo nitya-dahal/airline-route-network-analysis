@@ -2,7 +2,7 @@
 
 A PostgreSQL + Python project that models global airline routes and analyses the Asia-Pacific network: which airports are the biggest hubs, which are the key connectors, and how much traffic is domestic versus international.
 
-**Tools:** PostgreSQL 18, Python 3.12 (pandas, SQLAlchemy, matplotlib, networkx, folium)
+**Tools:** PostgreSQL, Python (pandas, SQLAlchemy, matplotlib, networkx, folium)
 
 ## Questions answered
 1. Which Asia-Pacific airports are the busiest hubs, overall and per country?
